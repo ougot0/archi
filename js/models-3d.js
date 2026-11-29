@@ -195,7 +195,7 @@ export async function buildScene(renderer, model, { background = "#2a2119", stud
       lights.push(p);
     }
   }
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), new THREE.MeshStandardMaterial({ color: studio ? "#14181d" : "#8d867c", roughness: 0.95 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), new THREE.MeshStandardMaterial({ color: studio ? "#e6e9ec" : "#8d867c", roughness: 0.95 }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.set(bc.x, bounds.min.y - 0.01, bc.z);
   ground.receiveShadow = true;

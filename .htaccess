@@ -1,5 +1,15 @@
 # AM Interiors — réglages serveur (OVH / Apache)
 
+# Adresse unique : https://aminteriorss.com (www et http redirigés).
+# OVH : le port sert à détecter le http (la variable HTTPS n'est pas fiable derrière leurs serveurs).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.aminteriorss\.com$ [NC]
+  RewriteRule ^(.*)$ https://aminteriorss.com/$1 [R=301,L]
+  RewriteCond %{SERVER_PORT} ^80$
+  RewriteRule ^(.*)$ https://aminteriorss.com/$1 [R=301,L]
+</IfModule>
+
 # Types de fichiers des modèles 3D et images
 <IfModule mod_mime.c>
   AddType model/gltf-binary .glb
@@ -17,9 +27,9 @@
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/html "access plus 0 seconds"
-  ExpiresByType text/css "access plus 7 days"
-  ExpiresByType application/javascript "access plus 7 days"
-  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType text/javascript "access plus 1 day"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/webp "access plus 30 days"

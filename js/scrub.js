@@ -133,7 +133,7 @@
       drawn = imgs[i] ? i : -1;
       var cw = canvas.width, ch = canvas.height, sc = Math.max(cw / im.width, ch / im.height);
       var w = im.width * sc, h = im.height * sc;
-      ctx.fillStyle = "#0c0f13";
+      ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, cw, ch);
       ctx.drawImage(im, (cw - w) / 2, 0, w, h); // calé en haut : le texte occupe le bas
     }

@@ -2,7 +2,7 @@
    La caméra tourne doucement autour du modèle en suivant le curseur et avance au scroll.
    Repli : si WebGL ou le modèle est indisponible, l'image de fond du hero reste affichée. */
 import * as THREE from "./vendor/three.module.min.js";
-import { MODELS, createRenderer, buildScene } from "./models-3d.js";
+import { MODELS, createRenderer, buildScene } from "./models-3d.js?v=20261129";
 
 const hero = document.querySelector("[data-hero-3d]");
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -29,7 +29,7 @@ async function init(hero) {
   hero.prepend(canvas);
 
   const renderer = createRenderer(canvas);
-  const { scene, setIntensity } = await buildScene(renderer, model, { background: "#0c0f13", studio: true });
+  const { scene, setIntensity } = await buildScene(renderer, model, { background: "#ffffff", studio: true });
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 120);
 
   const h = model.hero;
