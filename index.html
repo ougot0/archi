@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="preload" href="media/m/f000.jpg?v=20261201" as="image" media="(max-width: 767px)" />
-  <link rel="stylesheet" href="css/style.css?v=20261201" />
+  <link rel="preload" href="media/m/f000.jpg?v=20261202" as="image" media="(max-width: 767px)" />
+  <link rel="stylesheet" href="css/style.css?v=20261202" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="AM Interiors — Conception d'intérieur, plans &amp; visualisation 3D" />
   <meta property="og:description" content="J'imagine, modélise et présente des espaces intérieurs adaptés aux usages, aux contraintes et à l'identité de chaque projet." />
@@ -66,7 +66,7 @@
     <!-- 1. OUVERTURE : le plan se dessine au défilement (vidéo pilotée par le scroll) -->
     <section class="scrub" id="accueil" data-scrub aria-label="Du plan à l'espace : un appartement haussmannien se dessine">
       <div class="scrub-sticky">
-        <video class="scrub-video" data-scrub-video data-src="media/blueprint.mp4?v=20261201" muted playsinline preload="auto" poster="images/blueprint-poster.jpg?v=20261201" aria-hidden="true"></video>
+        <video class="scrub-video" data-scrub-video data-src="media/blueprint.mp4?v=20261202" muted playsinline preload="auto" poster="images/blueprint-poster.jpg?v=20261202" aria-hidden="true"></video>
         <div class="scrub-grid" aria-hidden="true"></div>
         <div class="scrub-scrim" aria-hidden="true"></div>
         <div class="beat hero-beat is-active" data-beat="Accueil">
@@ -123,7 +123,20 @@
     </section>
     <div class="scrub-rail" data-scrub-rail aria-hidden="true"><div class="scrub-rail-track"><div class="scrub-rail-fill" data-scrub-fill></div></div><span class="scrub-rail-label" data-scrub-label>Accueil</span></div>
 
-    <!-- 2. LA MAQUETTE EN TEMPS RÉEL -->
+    <!-- 2. SIGNATURE : la photo d'abord, le nom de l'agence en très grand -->
+    <section class="signature" aria-label="AM Interiors — architecture intérieure">
+      <picture>
+        <source media="(max-width: 767px)" srcset="images/chalet-chambre.jpg" />
+        <img src="images/haussmann-1.jpg" alt="Séjour de l'appartement haussmannien, rendu 3D — AM Interiors" loading="lazy" decoding="async" />
+      </picture>
+      <p class="signature-word">AM Interiors</p>
+      <div class="signature-foot">
+        <span>Architecture intérieure · Paris &amp; Hauts-de-Seine</span>
+        <a href="projets.html">Voir les projets →</a>
+      </div>
+    </section>
+
+    <!-- 3. LA MAQUETTE EN TEMPS RÉEL -->
     <section class="hero hero--3d" id="maquette" data-hero-3d data-hero-model="haussmann">
       <div class="hero-bg" role="img" aria-label="Séjour de l'appartement haussmannien, rendu 3D — projet AM Interiors" style="background-image: linear-gradient(180deg, rgba(245,241,233,0.15) 0%, rgba(245,241,233,0.75) 100%), url('images/haussmann-1.jpg');"></div>
       <div class="hero-veil" aria-hidden="true"></div>
@@ -371,8 +384,8 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=20261201" defer></script>
-  <script src="js/scrub.js?v=20261201" defer></script>
-  <script type="module" src="js/hero-3d.js?v=20261201"></script>
+  <script src="js/main.js?v=20261202" defer></script>
+  <script src="js/scrub.js?v=20261202" defer></script>
+  <script type="module" src="js/hero-3d.js?v=20261202"></script>
 </body>
 </html>

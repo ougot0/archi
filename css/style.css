@@ -786,3 +786,91 @@ img.project-hero { width: 100%; height: auto; max-height: 82vh; object-fit: cont
   .visit-band-media span { font-size: 0.85rem; padding: 0.65rem 1.1rem; }
   .cookie-banner { left: 0.6rem; right: 0.6rem; bottom: calc(0.6rem + env(safe-area-inset-bottom)); padding: 1rem 1.1rem; }
 }
+
+/* ==========================================================================
+   Esprit « grandes agences » (Zana, Auer, Moinard Bétaille) :
+   la photo d'abord, angles droits, navigation discrète, aucun effet de carte.
+   ========================================================================== */
+:root { --radius: 0px; }
+
+/* Boutons : rectangles nets, petites capitales */
+.btn {
+  border-radius: 0; padding: 0.95rem 1.7rem;
+  font-size: 0.74rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+}
+.btn-primary { background: var(--ink); color: var(--bg); }
+.btn-primary:hover { background: #2a3038; }
+.btn-ghost, .btn-light {
+  background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
+  box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink);
+}
+.btn-ghost:hover, .btn-light:hover { background: var(--ink); color: var(--bg); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn .ico { width: 14px; height: 14px; }
+
+/* Navigation : petite, aérée ; l'appel à l'action devient un lien souligné */
+.nav-menu { gap: clamp(1rem, 2vw, 2.2rem); }
+.nav-menu a { font-size: 0.8rem; letter-spacing: 0.04em; color: var(--ink-soft); }
+.nav-cta {
+  border-radius: 0; padding: 0.3rem 0 !important; background: none !important; backdrop-filter: none;
+  box-shadow: inset 0 -1px 0 var(--ink) !important; color: var(--ink) !important;
+}
+.nav-cta .ico { display: none; }
+.nav-toggle { border-radius: 0; background: none; box-shadow: none; }
+
+/* Plus aucun « bouton pilule » */
+.filter-btn, .chip, .status-badge, .ba-tag, .visit-btn, .visit-band-media span, .wa-float, .visit-pad button { border-radius: 0; }
+
+/* Titres plus affirmés */
+.section-title { font-size: clamp(2.2rem, 5.4vw, 4.2rem); line-height: 0.98; }
+.page-head h1 { font-size: clamp(2.8rem, 8vw, 6.4rem); }
+
+/* Prestations : colonnes séparées par un simple filet, sans encadré */
+.features-grid { border: 0; gap: 0 clamp(1.5rem, 3vw, 3rem); }
+.feature { border: 0; border-top: 1px solid var(--line-strong); padding: 1.5rem 0 2.2rem; background: none !important; }
+.feature:hover { background: none; }
+
+/* Projets : grandes images verticales, le nom posé sur la photo (comme Tristan Auer) */
+.projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 1.6vw, 1.5rem); }
+.project { position: relative; border: 0; background: none; overflow: hidden; box-shadow: none !important; color: #fff; }
+.project:hover { border: 0; }
+img.project-media { aspect-ratio: 4 / 5; filter: none; transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.project:hover img.project-media { transform: scale(1.045); }
+.project-body {
+  position: absolute; inset: 0; z-index: 1; border: 0; padding: clamp(1rem, 2vw, 1.5rem);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.58) 100%);
+}
+.project-tag { color: rgba(255,255,255,0.82); margin-bottom: 0.5rem; }
+.project-title { color: #fff; font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 400; }
+.project-meta { color: rgba(255,255,255,0.82); font-size: 0.86rem; }
+.status-badge { color: #fff; border-color: rgba(255,255,255,0.55); }
+.project.tilt::before { display: none; }
+
+/* Fiches projet : la photo principale sans cadre */
+img.project-hero { border: 0; background: none; }
+.visit-band-media, .ba-media, .about-photo, .dossier-item a { border: 0; }
+
+/* Grande signature photo, nom de l'agence en très grand (comme Charles Zana) */
+.signature { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; color: #fff; isolation: isolate; }
+.signature picture, .signature img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.signature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.05) 45%, rgba(0,0,0,0.45) 100%); }
+.signature-word {
+  position: absolute; z-index: 1; left: 0; right: 0; top: 50%; transform: translateY(-50%); margin: 0;
+  text-align: center; font-weight: 500; letter-spacing: -0.05em; line-height: 0.86;
+  font-size: clamp(3.4rem, 15.5vw, 16rem); color: #fff; white-space: nowrap;
+}
+.signature-foot {
+  position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: clamp(1.25rem, 4vh, 2.5rem);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.75rem 2rem;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;
+}
+.signature-foot { padding-right: 4.5rem; }
+.signature-foot a { color: #fff; box-shadow: inset 0 -1px 0 rgba(255,255,255,0.8); padding-bottom: 0.2rem; }
+
+@media (max-width: 900px) {
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .projects-grid { grid-template-columns: 1fr; }
+  .signature-word { font-size: 17vw; white-space: normal; }
+}
