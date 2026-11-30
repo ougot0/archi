@@ -102,7 +102,7 @@
       drawn = -1;
       draw();
     }
-    function url(i) { return "media/m/f" + ("000" + i).slice(-3) + ".jpg"; }
+    function url(i) { return "media/m/f" + ("000" + i).slice(-3) + ".jpg?v=20261201"; }
     function load(i) {
       var im = new Image();
       im.decoding = "async";
@@ -133,7 +133,7 @@
       drawn = imgs[i] ? i : -1;
       var cw = canvas.width, ch = canvas.height, sc = Math.max(cw / im.width, ch / im.height);
       var w = im.width * sc, h = im.height * sc;
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = "#f5f1e9";
       ctx.fillRect(0, 0, cw, ch);
       ctx.drawImage(im, (cw - w) / 2, 0, w, h); // calé en haut : le texte occupe le bas
     }
