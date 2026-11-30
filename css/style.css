@@ -295,7 +295,7 @@ img.project-hero { width: 100%; height: auto; max-height: 82vh; object-fit: cont
 /* ---------- À propos ---------- */
 .about-inner { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 6vw, 4rem); align-items: center; }
 .about-visual { position: relative; margin: 0 0 2.5rem; perspective: 1200px; }
-.about-photo { aspect-ratio: 4 / 5; border-radius: var(--radius); background: #eef0f2 center / cover; border: 1px solid var(--line); box-shadow: 0 40px 70px -40px rgba(12,15,19,0.18); }
+.about-photo { aspect-ratio: 4 / 5; border-radius: var(--radius); background: #eef0f2 center 20% / cover; border: 1px solid var(--line); box-shadow: 0 40px 70px -40px rgba(12,15,19,0.18); }
 .about-float {
   position: absolute; right: -7%; top: -5%; width: 50%; aspect-ratio: 13 / 6;
   background: var(--paper) center / contain no-repeat; border-radius: var(--radius);
@@ -958,4 +958,10 @@ img.project-hero { border: 0; background: none; }
   .pf-title { font-size: 12vw; }
   .pf-images { grid-template-columns: 1fr 1fr; }
   .pf-summary ol { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .about-photo { aspect-ratio: 4 / 5; background-position: center 20%; }
+  .about-float { position: relative; right: auto; top: auto; width: 70%; margin: -12% 0 0 auto; transform: none; }
+  .about-visual:hover .about-float { transform: none; }
 }
