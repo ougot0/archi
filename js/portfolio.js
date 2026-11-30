@@ -2,7 +2,7 @@
    (flèches du clavier, glisser du doigt sur téléphone, Échap pour fermer). */
 (function () {
   "use strict";
-  var grid = document.querySelector("[data-pf-grid]");
+  var grid = document.querySelector("[data-pf-grid]") || document.querySelector(".pf-section");
   var viewer = document.querySelector("[data-pf-viewer]");
   if (!grid || !viewer) return;
 
