@@ -2,7 +2,7 @@
    La caméra tourne doucement autour du modèle en suivant le curseur et avance au scroll.
    Repli : si WebGL ou le modèle est indisponible, l'image de fond du hero reste affichée. */
 import * as THREE from "./vendor/three.module.min.js";
-import { MODELS, createRenderer, buildScene } from "./models-3d.js?v=20261202";
+import { MODELS, createRenderer, buildScene } from "./models-3d.js?v=20261203";
 
 const hero = document.querySelector("[data-hero-3d]");
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
