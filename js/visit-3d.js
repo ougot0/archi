@@ -2,7 +2,7 @@
    Regarder : glisser (souris ou doigt). Se déplacer : ZQSD / WASD / flèches,
    boutons à l'écran, ou toucher le sol pour s'y rendre. Murs et mobilier bloquent le passage. */
 import * as THREE from "./vendor/three.module.min.js";
-import { MODELS, getModel, createRenderer, buildScene } from "./models-3d.js?v=20261207";
+import { MODELS, getModel, createRenderer, buildScene } from "./models-3d.js?v=20261208";
 
 const root = document.querySelector("[data-visit]");
 if (root) start(root);

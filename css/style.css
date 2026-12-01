@@ -16,7 +16,7 @@
   --accent: #8b6a49;        /* bronze de la charte (#957250), à peine assombri pour rester lisible */
   --accent-dark: #7a5c3d;
   --on-accent: #ffffff;
-  --paper: #ffffff;         /* fond des planches techniques */
+  --paper: #f5f1e9;         /* fond des planches techniques (beige, comme les plans du portfolio) */
   --dark: #ece4d6;
   --white: #ffffff;
   --ok: #2f8f5b;
@@ -986,3 +986,7 @@ img.project-hero { border: 0; background: none; }
   .reveal.is-visible { transform: none; }
   .beat { transition: opacity 0.4s ease; }
 }
+
+/* Plans avant / après : le cadre suit la proportion du plan (plus de bandes autour) */
+.ba-pair--plans .ba-media { aspect-ratio: auto; background: transparent; }
+.ba-pair--plans .ba-media img { height: auto; object-fit: fill; }
