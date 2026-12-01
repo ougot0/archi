@@ -246,6 +246,20 @@
     });
   }
 
+
+  /* ---- Films des projets : lecture muette quand le film est à l'écran, pause sinon ---- */
+  var films = document.querySelectorAll("video[data-film]");
+  if (films.length && "IntersectionObserver" in window) {
+    var fo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting && !prefersReduced) { v.preload = "auto"; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.35 });
+    films.forEach(function (v) { fo.observe(v); });
+  }
+
   /* ---- Bandeau cookies ---- */
   var banner = document.getElementById("cookie-banner");
   if (banner) {
