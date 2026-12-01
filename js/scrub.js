@@ -52,7 +52,7 @@
   // Amortissement commun : l'image rattrape le scroll en douceur, comme une main qui dessine.
   function loop() {
     raf = 0;
-    if (source.step(reduced ? 1 : 0.1)) raf = requestAnimationFrame(loop);
+    if (source.step(reduced ? 1 : (mobile ? 0.22 : 0.1))) raf = requestAnimationFrame(loop);
   }
   function kick() { if (!raf) raf = requestAnimationFrame(loop); }
 
@@ -93,20 +93,22 @@
     canvas.className = "scrub-video";
     canvas.setAttribute("aria-hidden", "true");
     sticky.insertBefore(canvas, sticky.firstChild);
-    var ctx = canvas.getContext("2d");
+    var ctx = canvas.getContext("2d", { alpha: false });
 
-    function size() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(sticky.clientWidth * dpr);
-      canvas.height = Math.round(sticky.clientHeight * dpr);
-      drawn = -1;
-      draw();
-    }
+    // Le canvas garde la taille des images (540 × 960) : chaque image est copiée 1:1,
+    // sans mise à l'échelle ; c'est le navigateur (carte graphique) qui l'agrandit,
+    // calée en haut et en « cover » par le CSS (.scrub-video).
+    canvas.width = 540;
+    canvas.height = 960;
+    function size() { drawn = -1; draw(); }
     function url(i) { return "media/m/f" + ("000" + i).slice(-3) + ".jpg?v=20261201"; }
     function load(i) {
       var im = new Image();
       im.decoding = "async";
-      im.onload = function () { imgs[i] = im; if (drawn !== Math.round(current)) draw(); };
+      var ready = function () { imgs[i] = im; if (drawn !== Math.round(current)) draw(); };
+      im.onload = function () {
+        if (im.decode) im.decode().then(ready, ready); else ready();
+      };
       im.src = url(i);
     }
     // Image d'arrivée d'abord, puis une image sur 8, sur 4…, puis le reste.
@@ -131,11 +133,7 @@
       var im = imgs[i] || nearest(i);
       if (!im) return;
       drawn = imgs[i] ? i : -1;
-      var cw = canvas.width, ch = canvas.height, sc = Math.max(cw / im.width, ch / im.height);
-      var w = im.width * sc, h = im.height * sc;
-      ctx.fillStyle = "#f5f1e9";
-      ctx.fillRect(0, 0, cw, ch);
-      ctx.drawImage(im, (cw - w) / 2, 0, w, h); // calé en haut : le texte occupe le bas
+      ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
     }
     window.addEventListener("resize", size);
     size();
@@ -149,7 +147,12 @@
     };
   }
 
-  window.addEventListener("scroll", function () { measure(); kick(); }, { passive: true });
+  var pending = false;
+  window.addEventListener("scroll", function () {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () { pending = false; measure(); kick(); });
+  }, { passive: true });
   window.addEventListener("resize", function () { measure(); kick(); });
   measure();
   kick();

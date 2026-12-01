@@ -965,3 +965,24 @@ img.project-hero { border: 0; background: none; }
   .about-float { position: relative; right: auto; top: auto; width: 70%; margin: -12% 0 0 auto; transform: none; }
   .about-visual:hover .about-float { transform: none; }
 }
+
+/* ==========================================================================
+   Téléphone / tactile : fluidité avant tout. Les flous en direct (backdrop-filter,
+   filter: blur) et le grain en surimpression sont recalculés à chaque image de
+   l'animation du plan ; sur iPhone ils font saccader le défilement.
+   ========================================================================== */
+@media (max-width: 1023px), (hover: none) and (pointer: coarse) {
+  body::after { display: none; }
+  .site-header, .site-header.is-scrolled { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(245, 241, 233, 0.97); }
+  .scrub-scrim { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .scrub-video { will-change: contents; }
+  .liquid-glass, .btn-ghost, .btn-light, .nav-toggle, .wa-float, .visit-band-media span, .ba-tag, .cookie-banner { backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+  /* Apparitions : fondu + léger glissement, sans flou */
+  @keyframes fadeUpLite { from { opacity: 0; transform: translate3d(0, 24px, 0); } to { opacity: 1; transform: none; } }
+  .beat.is-active .el, .animate-blur-fade-up { animation-name: fadeUpLite; animation-duration: 0.7s; }
+  .page-head h1, .page-head p, .page-head .breadcrumb { animation-name: fadeUpLite; }
+  .reveal { filter: none; transform: translate3d(0, 24px, 0); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+  .reveal.is-visible { transform: none; }
+  .beat { transition: opacity 0.4s ease; }
+}
