@@ -154,6 +154,67 @@
     requestAnimationFrame(function () { pending = false; measure(); kick(); });
   }, { passive: true });
   window.addEventListener("resize", function () { measure(); kick(); });
+
+  /* ---------- Téléphone : une étape par glissement ----------
+     Dans l'ouverture, chaque glissement du doigt avance (ou recule) d'exactement
+     une étape : 1 → 2 → 3 → 4 → 5, quelle que soit la force du geste. Le défilement
+     natif y est bloqué (touch-action: none sur la zone collante) ; après l'étape 5,
+     un glissement de plus amène à la suite de la page, qui défile normalement. */
+  var touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  if (touch && mobile) {
+    track.classList.add("scrub-steps");
+    var STOPS = [0, 0.17, 0.41, 0.65, 0.89];
+    var y0 = null, busy = false;
+    var geo = function () {
+      return { top: track.getBoundingClientRect().top + window.scrollY, span: track.offsetHeight - window.innerHeight };
+    };
+    var inZone = function () {
+      var g = geo();
+      return window.scrollY >= g.top - 2 && window.scrollY <= g.top + g.span + 2;
+    };
+    var nearest = function () {
+      var g = geo(), p = (window.scrollY - g.top) / g.span, best = 0;
+      for (var i = 1; i < STOPS.length; i++) if (Math.abs(STOPS[i] - p) < Math.abs(STOPS[best] - p)) best = i;
+      return best;
+    };
+    var glide = function (to) {
+      busy = true;
+      var from = window.scrollY, t0 = null, d = reduced ? 1 : 650;
+      requestAnimationFrame(function f(t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min((t - t0) / d, 1);
+        var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        window.scrollTo(0, from + (to - from) * e);
+        if (k < 1) requestAnimationFrame(f); else busy = false;
+      });
+    };
+    document.addEventListener("touchstart", function (e) {
+      y0 = inZone() ? e.touches[0].clientY : null;
+    }, { passive: true });
+    document.addEventListener("touchmove", function (e) {
+      if (y0 !== null && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener("touchend", function (e) {
+      if (y0 === null) return;
+      var dy = y0 - e.changedTouches[0].clientY;
+      y0 = null;
+      if (busy || Math.abs(dy) < 25) return;            // un simple toucher (bouton) : rien
+      var g = geo(), n = nearest() + (dy > 0 ? 1 : -1);
+      if (n >= STOPS.length) glide(g.top + track.offsetHeight); // après l'étape 5 : la suite de la page
+      else if (n >= 0) glide(g.top + STOPS[n] * g.span);
+    }, { passive: true });
+    // En revenant d'en bas, l'élan peut s'arrêter entre deux étapes : on se cale sur la plus proche.
+    var idle = 0;
+    window.addEventListener("scroll", function () {
+      clearTimeout(idle);
+      idle = setTimeout(function () {
+        if (busy || y0 !== null || !inZone()) return;
+        var g = geo(), y = g.top + STOPS[nearest()] * g.span;
+        if (Math.abs(window.scrollY - y) > 4) glide(y);
+      }, 160);
+    }, { passive: true });
+  }
+
   measure();
   kick();
 })();

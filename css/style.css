@@ -996,7 +996,6 @@ img.project-hero { border: 0; background: none; }
 .scrub-stops { position: absolute; inset: 0; pointer-events: none; }
 .scrub-stops span { position: absolute; left: 0; width: 1px; height: 1px; top: calc(var(--p) * (100% - 100vh)); }
 @media (max-width: 767px) {
-  html { scroll-snap-type: y proximity; }
   .scrub { height: 520vh; }
-  .scrub-stops span { scroll-snap-align: start; scroll-snap-stop: always; }
 }
+.scrub-steps .scrub-sticky { touch-action: none; }
