@@ -990,3 +990,13 @@ img.project-hero { border: 0; background: none; }
 /* Plans avant / après : le cadre suit la proportion du plan (plus de bandes autour) */
 .ba-pair--plans .ba-media { aspect-ratio: auto; background: transparent; }
 .ba-pair--plans .ba-media img { height: auto; object-fit: fill; }
+
+/* Arrêts sur chaque étape de l'ouverture (téléphone) : la page se cale au milieu
+   d'une étape quand on lâche le doigt, le texte reste affiché. */
+.scrub-stops { position: absolute; inset: 0; pointer-events: none; }
+.scrub-stops span { position: absolute; left: 0; width: 1px; height: 1px; top: calc(var(--p) * (100% - 100vh)); }
+@media (max-width: 767px) {
+  html { scroll-snap-type: y proximity; }
+  .scrub { height: 520vh; }
+  .scrub-stops span { scroll-snap-align: start; scroll-snap-stop: always; }
+}
