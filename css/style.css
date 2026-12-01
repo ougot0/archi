@@ -840,10 +840,10 @@ img.project-media { aspect-ratio: 4 / 5; filter: none; transition: transform 1.4
   display: flex; flex-direction: column; justify-content: flex-end;
   background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.58) 100%);
 }
-.project-tag { color: rgba(255,255,255,0.82); margin-bottom: 0.5rem; }
-.project-title { color: #fff; font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 400; }
-.project-meta { color: rgba(255,255,255,0.82); font-size: 0.86rem; }
-.status-badge { color: #fff; border-color: rgba(255,255,255,0.55); }
+.project .project-tag { color: rgba(255,255,255,0.82); margin-bottom: 0.5rem; }
+.project .project-title { color: #fff; font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 400; }
+.project .project-meta { color: rgba(255,255,255,0.82); font-size: 0.86rem; }
+.project .status-badge { color: #fff; border-color: rgba(255,255,255,0.55); }
 .project.tilt::before { display: none; }
 
 /* Fiches projet : la photo principale sans cadre */
