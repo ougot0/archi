@@ -1006,3 +1006,7 @@ img.project-hero { border: 0; background: none; }
 .film--portrait video { aspect-ratio: 4 / 5; max-height: 86vh; width: auto; max-width: 100%; margin-inline: auto; }
 .film figcaption { margin-top: 0.8rem; font-size: 0.88rem; color: var(--ink-soft); text-align: center; }
 .film figcaption span { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); margin-right: 0.8rem; }
+video.project-media { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.project:hover video.project-media { transform: scale(1.045); }
+.pf-film { margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); }
+.pf-film video { max-height: 82vh; }

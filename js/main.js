@@ -253,11 +253,26 @@
     var fo = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         var v = en.target;
-        if (en.isIntersecting && !prefersReduced) { v.preload = "auto"; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-        else v.pause();
+        if (en.isIntersecting && !prefersReduced) {
+          v.preload = "auto";
+          var pr = v.play();
+          // Lecture automatique refusée (iPhone en économie d'énergie…) : on affiche les commandes.
+          if (pr && pr.catch) pr.catch(function () { v.controls = true; });
+        } else v.pause();
       });
     }, { threshold: 0.35 });
-    films.forEach(function (v) { fo.observe(v); });
+    var hoverable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    films.forEach(function (v) {
+      if (prefersReduced) { v.controls = true; return fo.observe(v); }
+      // Cartes de l'accueil sur ordinateur : le film ne joue qu'au survol (6 cartes côte à côte).
+      if (hoverable && v.hasAttribute("data-film-card")) {
+        var card = v.closest("a") || v;
+        card.addEventListener("mouseenter", function () { v.preload = "auto"; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); });
+        card.addEventListener("mouseleave", function () { v.pause(); });
+        return;
+      }
+      fo.observe(v);
+    });
   }
 
   /* ---- Bandeau cookies ---- */
